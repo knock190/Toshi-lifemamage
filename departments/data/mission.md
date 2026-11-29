@@ -22,7 +22,7 @@
 ## 置き場所
 - ドライブ「だんごカンパニー/データ部」（ID：`1tkTQt8myt1HLZahU5aBRQOQ-8veawjt-`）
 - スプレッドシート「習慣データ」（ID：`1BxLuhkWOdBczRrW2gf2GkhHN5c-znUSACOL5lt8ciPs`）。シート：DNB（日時・N・正解率・メモ）／瞑想（日時だけ。2026-09-27 から）／筆記開示（日時だけ。2026-11-29 版 2026-11-29.1 で足した。シートは初めて記録したときに GAS が作る）／ヘルスケア（1日1行。対象日・睡眠・歩数・距離・体重。2026-10-10 から。`setup-health.md`）。**シート1枚＝習慣1つ**で、1列目は必ず日時
-- GAS：習慣データにくっついた「習慣データGAS」（更新役の target=habit。scriptId：`1DNFJuS5wk8WvNVaimOuRDfwKMtPn813f60JMmn7XcMGNLqcJqkGN6ywM`。deploymentId 登録済みで、Drive のソースを直して update すれば /exec まで反映される。2026-09-25 稼働。2026-09-27 に版 2026-09-27.2 の汎用の形へ、2026-10-10 に版 2026-10-10.2（「ヘルスケア」を追加）：action は `ping`・`list`（習慣の一覧）・`log`（habit を指定して1行）・`undo`・`last`・`week`（今週 月〜日の回数）。旧 `dnb` 系も互換で残る）。ソースは「GAS更新」フォルダの `habit_data.gs`・`appsscript.json`
+- GAS：習慣データにくっついた「習慣データGAS」（更新役の target=habit。scriptId：`1DNFJuS5wk8WvNVaimOuRDfwKMtPn813f60JMmn7XcMGNLqcJqkGN6ywM`。deploymentId 登録済みで、Drive のソースを直して update すれば /exec まで反映される。2026-09-25 稼働。2026-09-27 に版 2026-09-27.2 の汎用の形へ、2026-10-10 に版 2026-10-10.2（「ヘルスケア」を追加）、2026-11-29 に版 2026-11-29.1（「筆記開示」を追加・デプロイ v8）：action は `ping`・`list`（習慣の一覧）・`log`（habit を指定して1行）・`undo`・`last`・`week`（今週 月〜日の回数）。旧 `dnb` 系も互換で残る）。ソースは「GAS更新」フォルダの `habit_data.gs`・`appsscript.json`
 - 持ち物（2026-10-11 から。服で試す）：ドライブ「データ部/持ち物」。手順は `setup-belongings.md`
 - お金の取り込み（2026-10-13 直し済み）：「お金の入力待ち」に置いた CSV を GAS が `支出` に足して「済」へ移す。足したあと最終行＝前＋CSV の行数を確かめ、合わなければ移さず `エラー_` を付けて残す。結果は「済」の `取り込みログ.txt`（新しい順・200行まで）。秘書の毎朝の確かめは「ログに確認NG・`エラー_` がないか／入力待ちに `エラー_` 付きの CSV が残っていないか」（行数は数えない。決定 CE）
 - 手順：`setup-dnb.md`
